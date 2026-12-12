@@ -44,7 +44,8 @@ using Test
     @test Phase(-1) .* Phase.((1, im, -1, -im)) == (Phase(-1), Phase(-im), Phase(+1), Phase(+im))
     @test Phase(-im) .* Phase.((1, im, -1, -im)) == (Phase(-im), Phase(+1), Phase(+im), Phase(-1))
 
-    @test complex(Phase(1)) isa Phase
+    @test complex(Phase(1)) isa Complex{Int}
+    @test complex(Phase(-im)) === -1im
     @test Complex(Phase(1)) isa Complex{Int}
 
     phases = (Phase(1), Phase(im), Phase(-1), Phase(-im))
